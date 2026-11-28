@@ -32,6 +32,10 @@ sudo ./install.sh --remove     # uninstall DKMS module and restore stock driver
 - Before reloading `snd_usb_audio` on the running kernel, `install.sh` checks `/dev/snd/*C<N>*` and `/dev/snd/seq` for non-PipeWire holders, displays their PID/command, and prompts `[y/N]` before stopping them, then restarts active PipeWire/WirePlumber sessions cleanly.
 - For the udev Configuration 2 rule, PipeWire multi-bus split, mixer TUI, and FX editor, see [`ur22c-control`](https://github.com/ray-powered/ur22c-control).
 
+## Disclaimer
+
+This is an unofficial out-of-tree kernel module package not affiliated with or endorsed by Steinberg or Yamaha. Use at your own risk: the author is not responsible for any damage, instability, or malfunction caused to your hardware or system.
+
 ## License
 
 `GPL-2.0-only` (see [`LICENSE`](LICENSE)), matching Linux `sound/usb/`.
