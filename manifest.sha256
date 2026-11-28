@@ -1,7 +1,7 @@
 # sha256 of every sound/usb source file, per kernel tag, as fetched from
 # git.kernel.org and actually built and run on this machine.
 #
-# Format: <tag> <sha256> <filename>.  prepare.sh checks a tag that appears
+# Format: <tag> <sha256> <filename>.  install.sh --prepare checks a tag that appears
 # here and warns loudly about one that does not.  This is a record of what was
 # tested, not a security boundary: whoever can tamper with the fetch on a new
 # kernel can also tamper with the first fetch of a listed one.  Its real job is
