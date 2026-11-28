@@ -8,6 +8,16 @@ Both patches (`0002-ur22c.patch` for `sound/usb/quirks-table.h` and `0003-ur22c-
 
 ## Install
 
+### Arch Linux (AUR)
+
+```sh
+paru -S ur22c-dkms   # or yay -S ur22c-dkms; requires matching kernel headers (e.g. linux-headers / linux-zen-headers)
+```
+
+After installing, replug the UR22C (or reload `snd_usb_audio` / reboot) so the patched module loads.
+
+### Other Distros / Manual
+
 Requires `dkms`, matching kernel headers (`linux-headers` / `kernel-devel`), `git`, `patch`, and `psmisc` (`fuser`):
 
 ```sh
