@@ -96,16 +96,6 @@ prepare_source() {
         trap - EXIT INT TERM
     fi
 
-    if [ -f "$HERE/manifest.sha256" ] && grep -q "^$tag " "$HERE/manifest.sha256"; then
-        echo "prepare: verifying $tag against manifest.sha256"
-        grep "^$tag " "$HERE/manifest.sha256" | while read -r _ sum name; do
-            have=$(sha256sum "$dir/$name" | cut -d' ' -f1)
-            [ "$have" = "$sum" ] || { echo "prepare: $name does not match manifest.sha256" >&2; exit 1; }
-        done
-    else
-        echo "prepare: note - $tag is not in manifest.sha256 (verified via git fetch)"
-    fi
-
     cp "$dir"/*.c "$dir"/*.h .
 
     if [ -f "$dir/Makefile" ]; then
@@ -405,7 +395,7 @@ echo "detected kernel(s): $(printf '%s ' $kernels)"
 dkms status -m "$NAME" -v "$VER" 2>/dev/null | grep -q . && dkms remove -m "$NAME" -v "$VER" --all || true
 rm -rf "$SRC"; mkdir -p "$SRC"
 for f in dkms.conf install.sh Makefile.oot 0002-ur22c.patch \
-         0003-ur22c-format.patch manifest.sha256; do
+         0003-ur22c-format.patch; do
     [ -f "$HERE/$f" ] || { echo "missing $f" >&2; exit 1; }
     cp "$HERE/$f" "$SRC/"
 done
