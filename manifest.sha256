@@ -1,0 +1,59 @@
+# sha256 of every sound/usb source file, per kernel tag, as fetched from
+# git.kernel.org and actually built and run on this machine.
+#
+# Format: <tag> <sha256> <filename>.  prepare.sh checks a tag that appears
+# here and warns loudly about one that does not.  This is a record of what was
+# tested, not a security boundary: whoever can tamper with the fetch on a new
+# kernel can also tamper with the first fetch of a listed one.  Its real job is
+# to catch a truncated download or a silently rewritten tag.
+#
+# To add a kernel: fetch it, build it, load it, confirm the device enumerates
+# with six playback and eight capture channels, and only then append
+#     (cd <cache>/<tag> && sha256sum *.c *.h \
+#        | awk -v t=<tag> '{print t, $1, $2}' | sort -k3) >> manifest.sha256
+v7.1.9 1cf48764d62f5f820d775f3bde56647dbff455571a3fd2847f8412a0e61fbe4a card.c
+v7.1.9 0ec9336b39cc83a5e995ceb44d5ddd4e539a3df5d5eedd9cb27b0a5d29a69ade card.h
+v7.1.9 28783339504ce3c444f983f0706090a9b9c5b4df68887ce4e4a38ddb36023863 clock.c
+v7.1.9 c787481e024edd5b873a101fc0ac9434d02706c262e13e4abe293928ca636740 clock.h
+v7.1.9 65766d62068b7bbc6c2c6a9a88ad4246bb00fd0aac0d7a5cd0a359a46fd31ba5 endpoint.c
+v7.1.9 4b4d5236e893c4745581779917f3fcc3852483d7494fee672ceb8a086088d7da endpoint.h
+v7.1.9 0ff9ee0f4fc460c045a2594203d8a51fe515b635175a19eee28b5cb05c503e1b fcp.c
+v7.1.9 1142019fadba62cae7ded53c55a0b5a9a2f5381f81bd41a9b3bbe09ff7e5e3ad fcp.h
+v7.1.9 48c896ce14d9cfc871a799a000820caf0414b723b3ba2ba33e1b8b2de092382e format.c
+v7.1.9 071e9bcd00fe46a984e82371bf4aa774cb1cc89c641527c4d0fccad89a93d267 format.h
+v7.1.9 243a0971aaa91c55dddb9f38f186fc0b067d1be78b1676313428da84ffb82fb2 helper.c
+v7.1.9 04edf41a5e43fac6cacf8570b53751eb56050fd603672bcade3f3e36a47e0578 helper.h
+v7.1.9 f585bf864da48d32ed4669b4c587c545d00cda16113a61af8fd56bd50a6dd255 implicit.c
+v7.1.9 e8ee2a16c661973d6d286e8c4eb3bb3a63cd4f721c62507339e28fefa19927e5 implicit.h
+v7.1.9 a93585d74c6090b549d5c5ea7444d3ef25d140a5ba7e15f46a1d5d800b1eb55c media.c
+v7.1.9 012f18c5801c67a34f1e4ba25a2273cda2b75f1f3e15e441a02c9fd59339c877 media.h
+v7.1.9 8b08374963486aec8d8eb2afca7f0f2cc07b1f300b65b1b5dd2006318ce49822 midi2.c
+v7.1.9 cb929ef1a37d52885b9c45c87092f2c5f332224cb39f1eabfb156a1352fccedd midi2.h
+v7.1.9 b06a2657bb755bc1b00d6459d59cd5c9d9e76978538083773d596794a908369c midi.c
+v7.1.9 e792a2368b86db26a905af06f68594ffaadd29ba8af213281c64a872412144cf midi.h
+v7.1.9 bba1b2621c14598bd4474b5c17d0fa49627a7797a44a759eee1b3535eec35994 mixer.c
+v7.1.9 46673924b5751c8dbfaec4bde1170b72542a5f5b95112a427d319cedc113f385 mixer.h
+v7.1.9 7ae5474d0971a952d7350423acf5feb6aa546256aa08ab6bdffcf64382582726 mixer_maps.c
+v7.1.9 be55b9cb20230d331510a31838f9002a52c6bebe395e0cc5c082957b3379b5c0 mixer_quirks.c
+v7.1.9 53bcf65b0e95eec0f2d5a265e1610ce914d205c1ebe9ae5521895dd71e6236ed mixer_quirks.h
+v7.1.9 045156144f9eaef508537803e9cb4d196ba9e3eced8f53781ddb9ade3f22f0a9 mixer_s1810c.c
+v7.1.9 edb29231e2cb9d3b899e697e62d0de1ca1b1b22a60cfad4ce451c2db63da7b59 mixer_s1810c.h
+v7.1.9 8416d4b80da79afb012fb8c6549fd3d387eb0473dce2560962efd64565f83e5f mixer_scarlett2.c
+v7.1.9 7079ced0c7113fa35ca3d7cb0bd4393286de962564ba1e8153cf28dd62b9f969 mixer_scarlett2.h
+v7.1.9 8fa3340176d536256009b52d00bcf6b5ff8b418b2cdcea68c46a0d14257af64b mixer_scarlett.c
+v7.1.9 246158fb7c52aaaf57c30f0a5ac20bd95fff109bc67679e647545250dc3f0524 mixer_scarlett.h
+v7.1.9 5c072e4cf3e070e295738fd1885655322c67758d7db5d84ff529b1b25c6884ab mixer_us16x08.c
+v7.1.9 f2dc734848666adf9bcd1f2d5670415bb072f7d0d882569c7bb4a9553acb2f1d mixer_us16x08.h
+v7.1.9 8714248d7e9d7c99167d72698b9376b9efb9d21845d8c30366df7c21c4a1affb pcm.c
+v7.1.9 a9794fcd8a5de72f4811b7eacaf0310d1565df3c094666a979f6766733516aff pcm.h
+v7.1.9 6d570e52764d1a70682257da9cb252ee91fda25498340244805aefd161aa5240 power.c
+v7.1.9 d0dad30f209c6498701d7bde2d4a198c529fc3e86f95993e8e5317f608ab961c power.h
+v7.1.9 13bb2b6a3cd1e819b5ef72ab65eb4c62d5c45cbb7c63fc3d0d1b6304d765e9d3 proc.c
+v7.1.9 8a4a31b9b90ed7bde0a5d498b13469802409bf9033768e59e21a672d9b8bf3e8 proc.h
+v7.1.9 d44dffe3ec2668137b55a8f3d78795cce732daa520377c01fc66ae2326e26d72 quirks.c
+v7.1.9 cff75d65e6c5ce480fd09b146f1cad409c3f060ed253f53c7bba1a12b320ad2c quirks.h
+v7.1.9 7fd9658bdce87d6bb2685fae7210a081adb4727271553af4f5471408dd74dbb7 quirks-table.h
+v7.1.9 1c3644a1b560f55b617c02d851be328b2816ed9a75ec7eb849c3b96bee318796 stream.c
+v7.1.9 c2f300db13b5b74e2fade8456b3a42a70cc93046edd39a70360bdad0d8dc7532 stream.h
+v7.1.9 8d28fc7de8b6cccdec173a53bb2eced5f431d542576b434a414d45cb1b26c2eb usbaudio.h
+v7.1.9 a55549c9a5fe068ab8bd50e9904c848931b98753ec3ae30989b3fc90d1059c21 validate.c
