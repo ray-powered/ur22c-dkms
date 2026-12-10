@@ -109,14 +109,14 @@ prepare_source() {
         cp "$HERE/Makefile.oot" ./Makefile
     fi
 
+    has_0001=0
     has_0002=0
-    has_0003=0
     if grep -q '0x0499, 0x172f' quirks-table.h; then
-        echo "prepare: 0002 (UR22C quirk) is already present in upstream quirks-table.h, skipping"
-        has_0002=1
+        echo "prepare: 0001 (UR22C quirk) is already present in upstream quirks-table.h, skipping"
+        has_0001=1
     else
-        echo "prepare: applying 0002-ur22c.patch"
-        patch -p3 --forward < "$HERE/0002-ur22c.patch"
+        echo "prepare: applying 0001-ur22c.patch"
+        patch -p3 --forward < "$HERE/0001-ur22c.patch"
         grep -q '0x0499, 0x172f' quirks-table.h || {
             echo "prepare: UR22C quirk missing from quirks-table.h after patching" >&2
             exit 1
@@ -124,18 +124,18 @@ prepare_source() {
     fi
 
     if grep -q '0x0499, 0x172f' format.c && grep -q '0xffffffff' format.c; then
-        echo "prepare: 0003 (UR22C format fix) is already present in upstream format.c, skipping"
-        has_0003=1
+        echo "prepare: 0002 (UR22C format fix) is already present in upstream format.c, skipping"
+        has_0002=1
     else
-        echo "prepare: applying 0003-ur22c-format.patch"
-        patch -p3 --forward < "$HERE/0003-ur22c-format.patch"
+        echo "prepare: applying 0002-ur22c-format.patch"
+        patch -p3 --forward < "$HERE/0002-ur22c-format.patch"
         grep -q 'format = 1;' format.c || {
             echo "prepare: format fix missing from format.c after patching" >&2
             exit 1
         }
     fi
 
-    if [ "$has_0002" -eq 1 ] && [ "$has_0003" -eq 1 ]; then
+    if [ "$has_0001" -eq 1 ] && [ "$has_0002" -eq 1 ]; then
         echo "========================================================================"
         echo "prepare: NOTICE - upstream $tag already contains both UR22C patches!"
         echo "prepare: Once booted into $KVER, DKMS is no longer needed:"
@@ -394,8 +394,8 @@ echo "detected kernel(s): $(printf '%s ' $kernels)"
 
 dkms status -m "$NAME" -v "$VER" 2>/dev/null | grep -q . && dkms remove -m "$NAME" -v "$VER" --all || true
 rm -rf "$SRC"; mkdir -p "$SRC"
-for f in dkms.conf install.sh Makefile.oot 0002-ur22c.patch \
-         0003-ur22c-format.patch; do
+for f in dkms.conf install.sh Makefile.oot 0001-ur22c.patch \
+         0002-ur22c-format.patch; do
     [ -f "$HERE/$f" ] || { echo "missing $f" >&2; exit 1; }
     cp "$HERE/$f" "$SRC/"
 done
